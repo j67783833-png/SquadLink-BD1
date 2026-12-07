@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071426">
+  <meta name="description" content="SquadLink BD - Free Fire team and tournament community">
+  <title>SquadLink BD</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="SquadLink BD home"><span class="brand-mark">SL</span><span>SquadLink <b>BD</b></span></a>
+    <button id="installBtn" class="install-btn" hidden>Install app</button>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">BANGLADESH ESPORTS COMMUNITY</div>
+      <h1>Find your squad.<br><span>Own the lobby.</span></h1>
+      <p>Connect with players, build teams and join tournaments.</p>
+      <div class="hero-actions">
+        <button class="primary" data-scroll="teams">Explore teams</button>
+        <button class="secondary" data-scroll="register">Register team</button>
+      </div>
+      <div class="stats">
+        <div><strong id="teamCount">0</strong><small>Teams listed</small></div>
+        <div><strong id="regCount">0</strong><small>Registrations</small></div>
+        <div><strong id="noticeCount">0</strong><small>Notifications</small></div>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="Main navigation">
+      <button class="tab active" data-tab="teams">Teams</button>
+      <button class="tab" data-tab="tournaments">Tournaments</button>
+      <button class="tab" data-tab="leaderboard">Leaderboard</button>
+      <button class="tab notice-tab" data-tab="notifications">Notifications <span id="noticeBadge">0</span></button>
+    </nav>
+
+    <section id="teams" class="panel active">
+      <div class="section-heading"><div><div class="eyebrow">COMMUNITY</div><h2>Find a team</h2></div><span class="pill">Open listings</span></div>
+      <div class="search-row"><input id="teamSearch" type="search" placeholder="Search team name or role..."></div>
+      <div id="teamList" class="card-grid"></div>
+      <div class="empty" id="teamEmpty" hidden>No teams found. Add the first team below.</div>
+    </section>
+
+    <section id="tournaments" class="panel">
+      <div class="section-heading"><div><div class="eyebrow">COMPETE</div><h2>Tournaments</h2></div><span class="pill">Demo events</span></div>
+      <div id="tournamentList" class="card-grid"></div>
+      <div class="form-card" id="register">
+        <div class="eyebrow">JOIN THE BATTLE</div><h3>Tournament registration</h3>
+        <form id="tournamentForm">
+          <label>Team name<input name="team" required maxlength="40" placeholder="Your team name"></label>
+          <label>Captain name<input name="captain" required maxlength="40" placeholder="Captain's name"></label>
+          <label>Free Fire UID<input name="uid" required inputmode="numeric" maxlength="20" placeholder="Captain's UID"></label>
+          <label>Select tournament<select name="event" id="eventSelect" required></select></label>
+          <button class="primary full" type="submit">Submit registration</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="leaderboard" class="panel">
+      <div class="section-heading"><div><div class="eyebrow">RANKINGS</div><h2>Leaderboard</h2></div><span class="pill">Sample points</span></div>
+      <div class="table-wrap"><table><thead><tr><th>#</th><th>Team</th><th>Points</th></tr></thead><tbody id="leaderboardRows"></tbody></table></div>
+      <p class="hint">Sample leaderboard data for the starter version. Admin-managed live standings will be added with the database.</p>
+    </section>
+
+    <section id="notifications" class="panel">
+      <div class="section-heading"><div><div class="eyebrow">UPDATES</div><h2>Notifications</h2></div><button id="clearNotices" class="text-btn">Clear all</button></div>
+      <div id="noticeList" class="notice-list"></div>
+      <div id="noticeEmpty" class="empty" hidden>No notifications yet.</div>
+    </section>
+
+    <section class="form-card">
+      <div class="eyebrow">GROW THE COMMUNITY</div><h3>List your team</h3>
+      <form id="teamForm">
+        <label>Team name<input name="name" required maxlength="40" placeholder="e.g. NK E SPORTS"></label>
+        <label>Looking for role<input name="role" required maxlength="40" placeholder="e.g. First Rusher"></label>
+        <label>Contact (optional)<input name="contact" maxlength="50" placeholder="WhatsApp username or public contact"></label>
+        <button class="primary full" type="submit">Publish team listing</button>
+      </form>
+    </section>
+    <footer><b>SquadLink BD</b><span>Community starter · Version 1.0</span></footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
